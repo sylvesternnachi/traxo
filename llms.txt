@@ -1,0 +1,22 @@
+# Traxo
+
+> Traxo is a logistics technology company building autonomous (self-driving) trucks and AI-driven freight solutions. Its technology moves freight faster, safer and more efficiently on highways and in the middle mile, between distribution centers, for shippers, carriers and fleet operators in the United States.
+
+Tagline: "Built to Move. Deliver Bound."
+
+Key facts:
+- Industry: logistics, freight transportation, autonomous trucking, Physical AI
+- Offering: autonomous freight trucking that adds capacity, lowers operating costs, raises fleet utilization and runs reliable middle-mile routes
+- Safety focus: technology designed to reduce highway crashes involving large trucks
+- Headquarters: 2458 Westwood Boulevard, Los Angeles, CA 90064, United States
+- General enquiries: info@traxo.com
+- Partnerships and sales: contact@traxo.com
+- Press and media: marketing@traxo.com
+
+## Pages
+
+- [Home](https://www.traxo.com/): Overview of Traxo's autonomous freight technology, how it scales, and the partners who trust it
+- [Freight](https://www.traxo.com/freight.html): The Traxo autonomous freight solution for shippers and fleets, including a middle-mile case study with a Fortune 50 retailer
+- [Safety](https://www.traxo.com/safety.html): Why truck safety matters, the scale of highway crashes, and how Traxo's technology is designed to protect people on the road
+- [Company](https://www.traxo.com/company.html): The team and investors behind Traxo
+- [Contact](https://www.traxo.com/contact.html): Address, email contacts and a message form

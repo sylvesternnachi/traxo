@@ -1,0 +1,13 @@
+{
+  "name": "Traxo — Autonomous Freight",
+  "short_name": "Traxo",
+  "description": "Autonomous freight trucking and logistics technology.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#0c0c0c",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
