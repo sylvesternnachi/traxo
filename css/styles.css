@@ -1082,3 +1082,100 @@ textarea.field { height: 11.3125rem; padding-top: 1.6875rem; resize: none; line-
   .built h2 { padding: 0 var(--pad); }
   .tech-card h2 { text-shadow: 0 2px 22px rgba(0, 0, 0, .45); }  /* readable over the bright sky */
 }
+
+/* =========================================================
+   Theme toggle button (sun / moon) — sits beside the menu button
+   ========================================================= */
+.theme-toggle {
+  position: relative;
+  width: 2rem;
+  height: 2rem;
+  margin-left: auto;
+  margin-right: .75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background .2s ease;
+}
+.theme-toggle:hover { background: rgba(0, 0, 0, .06); }
+.theme-toggle:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+.theme-toggle svg {
+  position: absolute;
+  inset: .3125rem;
+  width: 1.375rem;
+  height: 1.375rem;
+  transition: opacity .3s ease, transform .5s cubic-bezier(.22, 1, .36, 1);
+}
+.theme-toggle .i-sun  { opacity: 0; transform: rotate(-90deg) scale(.6); }
+.theme-toggle .i-moon { opacity: 1; transform: none; }
+.nav-pill .theme-toggle + .menu-toggle { margin-left: 0; }
+
+/* =========================================================
+   DARK MODE  (html[data-theme="dark"])
+   ========================================================= */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #f2f2f2;
+  --ink-2: #ededed;
+  --body: #b9b9b9;
+  --muted: #9b9b9b;
+  --panel: #181a19;
+  --gray-bg: #141414;
+  --dark: #050505;
+  --bg: #0c0c0c;
+  --surface: #161616;
+}
+html[data-theme="dark"] body { background: var(--bg); color: var(--ink); }
+html[data-theme="dark"] .page-cover { background: var(--bg); }
+
+/* toggle shows the sun in dark mode */
+html[data-theme="dark"] .theme-toggle .i-sun  { opacity: 1; transform: none; }
+html[data-theme="dark"] .theme-toggle .i-moon { opacity: 0; transform: rotate(90deg) scale(.6); }
+html[data-theme="dark"] .theme-toggle:hover { background: rgba(255, 255, 255, .08); }
+
+/* header + menu */
+html[data-theme="dark"] .nav-pill,
+html[data-theme="dark"] .menu-panel { background: var(--surface); }
+html[data-theme="dark"] .site-header.is-scrolled .nav-pill { box-shadow: 0 .5rem 2rem rgba(0, 0, 0, .6), 0 0 0 1px rgba(255, 255, 255, .06); }
+html[data-theme="dark"] .logo,
+html[data-theme="dark"] .nav-current,
+html[data-theme="dark"] .menu-list a { color: var(--ink); }
+html[data-theme="dark"] .menu-icon img { filter: invert(1); mix-blend-mode: screen; }
+
+/* light boxes / panels */
+html[data-theme="dark"] .trusted-box { background: var(--bg); }
+html[data-theme="dark"] .field { background: var(--surface); color: var(--ink); border-color: #2a2a2a; }
+html[data-theme="dark"] .submit { background: #f2f2f2; color: #0c0c0c; }
+html[data-theme="dark"] .submit:hover { background: #fff; }
+html[data-theme="dark"] .touch .press { color: var(--ink); }
+
+/* big faint background words */
+html[data-theme="dark"] .built-word { color: #1d1d1d; }
+html[data-theme="dark"] .freight-feature .big-built span { color: #1c1c1c; }
+
+/* thin divider images (light grey lines) */
+html[data-theme="dark"] .rule img { filter: invert(1) brightness(.35); }
+
+/* partner logos: invert, then screen away the (now black) box */
+html[data-theme="dark"] .logo-row img,
+html[data-theme="dark"] .investor-logos img { filter: invert(1) grayscale(1) brightness(1.1); mix-blend-mode: screen; }
+
+/* truck artwork: dark mode swaps in cut-out copies (see main.js); the pale swoosh + grey shadow only work on white */
+html[data-theme="dark"] .built-stage .swoosh,
+html[data-theme="dark"] .built-stage .truck-shadow,
+html[data-theme="dark"] .truck-stage .swoosh,
+html[data-theme="dark"] .truck-stage .truck-shadow { opacity: 0; }
+html[data-theme="dark"] .built-stage .truck-img img,
+html[data-theme="dark"] .truck-stage .truck-img img { filter: drop-shadow(0 1.5rem 2rem rgba(0, 0, 0, .8)); }
+
+/* footer: separate it from the dark page */
+html[data-theme="dark"] .site-footer { border-top: 1px solid #1e1e1e; }
+
+/* smooth switch */
+html.theme-anim body,
+html.theme-anim body * { transition: background-color .4s ease, color .4s ease, border-color .4s ease !important; }
+html[data-theme="dark"] .investor-logos .lg-uber,
+html[data-theme="dark"] .investor-logos .lg-tata2 { mix-blend-mode: normal; }

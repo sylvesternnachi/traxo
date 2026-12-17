@@ -65,6 +65,51 @@
     }, { threshold: [0, 0.35] }).observe(footer);
   }
 
+  /* ---------- Dark / light mode toggle (beside the menu button) ---------- */
+  (function () {
+    var pill = document.querySelector(".nav-pill");
+    var menuBtn = pill && pill.querySelector(".menu-toggle");
+    if (!pill || !menuBtn) return;
+    var root = document.documentElement;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "theme-toggle";
+    btn.innerHTML =
+      '<svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2z"/></svg>' +
+      '<svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>';
+    pill.insertBefore(btn, menuBtn);
+    var label = function () {
+      var dark = root.getAttribute("data-theme") === "dark";
+      btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+      btn.setAttribute("aria-pressed", String(dark));
+    };
+    // Truck artwork with a baked-in white backdrop gets a cut-out copy in dark mode.
+    var swaps = [
+      ["assets/images/dump-truck.webp", "assets/images/dark/dump-truck.webp"],
+      ["assets/images/freight-truck.webp", "assets/images/dark/freight-truck.webp"]
+    ];
+    var swapImgs = function () {
+      var dark = root.getAttribute("data-theme") === "dark";
+      swaps.forEach(function (pair) {
+        document.querySelectorAll('img[src="' + pair[0] + '"], img[src="' + pair[1] + '"]').forEach(function (img) {
+          var want = dark ? pair[1] : pair[0];
+          if (img.getAttribute("src") !== want) img.setAttribute("src", want);
+        });
+      });
+    };
+    label();
+    swapImgs();
+    btn.addEventListener("click", function () {
+      var dark = root.getAttribute("data-theme") !== "dark";
+      root.classList.add("theme-anim");
+      if (dark) root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
+      try { localStorage.setItem("traxo-theme", dark ? "dark" : "light"); } catch (e) {}
+      label();
+      swapImgs();
+      setTimeout(function () { root.classList.remove("theme-anim"); }, 450);
+    });
+  })();
+
   /* ---------- Menu dropdown ---------- */
   var toggle = document.querySelector(".menu-toggle");
   var panel = document.getElementById("site-menu");
